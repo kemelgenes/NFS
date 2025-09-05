@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>NFS</title>
+</head>
+<body>
+    <header>
+       <h1>BLACKLIST NFS</h1>
+        <P>Todos los coches de la blacklist de need for speed most wanted</P>
+   </header> 
+   <nav>
+        <a class="menu" href="index.html">inicio</a>
+        <a class="menu" href="formulario.html">formulario</a>
+        <a class="menu" href="informacion.html">informacion</a>
+   </nav>
+   <section>
+    <h2>Preguntas de conocimiento</h2>
+    <form id="quizForm">
+        <label>Nombre completo</label>
+        <input type="text" placeholder="Nombre completo">
+
+        <fieldset>
+            <legend>1. ¿Quién es el principal antagonista en el juego?</legend>
+            <label><input type="radio" name="p1" value="A"> A) Razor</label>
+            <label><input type="radio" name="p1" value="B"> B) Cross</label>
+            <label><input type="radio" name="p1" value="C"> C) Ronnie</label>
+            <label><input type="radio" name="p1" value="D"> D) JV</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>2. ¿Qué vehículo conduces al inicio del juego?</legend>
+            <label><input type="radio" name="p2" value="A"> A) BMW M3 GTR</label>
+            <label><input type="radio" name="p2" value="B"> B) Mazda RX-8</label>
+            <label><input type="radio" name="p2" value="C"> C) Mitsubishi Eclipse</label>
+            <label><input type="radio" name="p2" value="D"> D) Nissan 350Z</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>3. ¿Cuál es el objetivo principal del juego?</legend>
+            <label><input type="radio" name="p3" value="A"> A) Ganar el campeonato mundial</label>
+            <label><input type="radio" name="p3" value="B"> B) Escapar de la policía</label>
+            <label><input type="radio" name="p3" value="C"> C) Convertirse en el más buscado</label>
+            <label><input type="radio" name="p3" value="D"> D) Coleccionar autos</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>4. ¿Cuál es el color del BMW M3 GTR del prólogo?</legend>
+            <label><input type="radio" name="p4" value="A"> A) Rojo</label>
+            <label><input type="radio" name="p4" value="B"> B) Negro</label>
+            <label><input type="radio" name="p4" value="C"> C) Azul con vinilos plateados</label>
+            <label><input type="radio" name="p4" value="D"> D) Blanco con rayas azules</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>5. ¿Cuántos corredores hay en la Blacklist?</legend>
+            <label><input type="radio" name="p5" value="A"> A) 5</label>
+            <label><input type="radio" name="p5" value="B"> B) 10</label>
+            <label><input type="radio" name="p5" value="C"> C) 16</label>
+            <label><input type="radio" name="p5" value="D"> D) 15</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>6. ¿Cómo se llama el oficial de policía que quiere atraparte?</legend>
+            <label><input type="radio" name="p6" value="A"> A) Smith</label>
+            <label><input type="radio" name="p6" value="B"> B) Cross</label>
+            <label><input type="radio" name="p6" value="C"> C) Miller</label>
+            <label><input type="radio" name="p6" value="D"> D) Johnson</label>
+        </fieldset>
+        
+    <button type="submit">Enviar respuestas</button>
+  </form>
+
+  <div id="resultado" class="resultado"></div>
+
+  <script>
+    document.getElementById("quizForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let respuestasCorrectas = {
+        p1: "A", //Razor
+        p2: "A", //BMW M3 GTR
+        p3: "C", //Convertirse en el más buscado
+        p4: "C", //Azul con vinilos plateados
+        p5: "D", //15
+        p6: "B" //Cross
+      };
+
+      let puntaje = 0;
+      let totalPreguntas = Object.keys(respuestasCorrectas).length;
+
+      for (let clave in respuestasCorrectas) {
+        let seleccion = document.querySelector(`input[name="${clave}"]:checked`);
+        if (seleccion && seleccion.value === respuestasCorrectas[clave]) {
+          puntaje++;
+        }
+      }
+
+      document.getElementById("resultado").textContent = 
+        `Obtuviste ${puntaje} de ${totalPreguntas} respuestas correctas.`;
+    });
+  </script>
+    </form>
+   </section>
+</body>
